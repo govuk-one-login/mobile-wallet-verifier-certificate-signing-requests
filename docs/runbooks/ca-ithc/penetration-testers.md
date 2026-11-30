@@ -51,8 +51,48 @@
     * [7.6 A superseded copy of the validation rules exists](#76-a-superseded-copy-of-the-validation-rules-exists)
     * [7.7 Terraform is applied by operators, not by CI](#77-terraform-is-applied-by-operators-not-by-ci)
     * [7.8 How we manage vulnerabilities](#78-how-we-manage-vulnerabilities)
+  * [##](#)
   * [8. Reporting](#8-reporting)
-<!-- TOC -->areas of concern
+<!-- TOC -->
+
+## 1. Overview
+
+Our objective here is to give you, the NCC Group team, everything you need to deliver the Statement of Work efficiently, including what the Mobile Wallet Verifier Certificate Authority is, which parts of it you are authorised to assess, where the evidence for each phase is stored, and what we expect to happen when you test the controls we care about most. This runbook explains how to carry out the assessment against the deployed system.
+
+### 1.1 Objectives
+
+The Statement of Work sets out six objectives (the last two are combined):
+
+1. Confirm the effectiveness of GDS's vulnerability assessment and management processes for the service (section 7.8 describes them).
+2. Identify vulnerabilities in the target systems that a malicious actor could exploit.
+3. Check the areas of concern GDS has identified through its own risk assessments (section 1.3).
+4. Validate the security controls in place and their effectiveness.
+5. Confirm that applicable technical standards for cyber security are being met, and provide actionable recommendations to mitigate risk.
+
+### 1.2 The statement of work
+
+The Statement of Work divides the engagement into five phases over nineteen days. The table shows where this runbook supports each one.
+
+| Phase | Days | What it covers | Where to look in this runbook |
+| --- | --- | --- | --- |
+| **AWS Configuration Review** | 4 | The resources in the Root CA and Verifier ("Intermediate DVS CA") accounts that contribute to the issuance, management, revocation and auditing of certificates, and the access controls around them | Sections 2, 3 and 4 |
+| **Lambda Code Review** | 4 | The three Lambda codebases: the CA expiry monitor, the CSR validator and the TxMA audit-event transformer | Section 6.6; the code-level questions in 6.4 |
+| **Infrastructure as Code Review** | 3 | Terraform and CloudFormation in the three infrastructure repositories | Section 6.7 |
+| **GitHub Repository and Actions Review** | 3 | Repository access controls and GitHub Actions workflows in five repositories | Section 6.8; the AWS side of the same pipeline path in 6.3, items 4 to 11 |
+| **Scenario-Driven Assessment** | 5 | Active testing of the highest-risk areas of concern, building on the observations of the four review phases | Scenarios 6.1 to 6.5 |
+
+The phases build on one another by design. The scenario-driven assessment is the point at which observations from the configuration, code and repository reviews are combined into attack paths, so we recommend recording candidate paths against the scenarios in section 6 as you find them, rather than waiting for the final phase.
+
+**What may run in which phase.**
+
+- The three code and repository review phases can start with GitHub access alone. The items that compare source with what is deployed (6.6, 6.7 and 6.8) need AWS access and are carried to the first phase that has it.
+- The configuration review needs AWS access but not GitHub.
+- Phase order may be swapped by agreement with the engagement lead if one kind of access is ready before the other (section 3.1).
+- The deny checks in sections 9.7 and 9.8 may run from the configuration review onwards.
+- CSR submission on your behalf (scenario 6.4) is available from the Lambda Code Review.
+- Every supported active test under section 5.3 runs only in the scenario-driven assessment, unless we agree otherwise in writing.
+
+### 1.3 The nine areas of concern
 
 The Statement of Work names nine areas of concern. They cut across the five phases, and the coverage table in section 6.0 shows where each is addressed:
 
@@ -453,7 +493,7 @@ The Statement of Work's first objective is to confirm the effectiveness of our v
 
 The work falls mainly in the GitHub repository and Actions review, and section 8.2 asks for a conclusion on it.
 
-
+##
 ---
 
 ## 8. Reporting
